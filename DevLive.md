@@ -22,6 +22,14 @@ Dit ga ik doen met JavaScript.
 ## 📯 Bouwen
 Het bouwen ging in het begin heel snel. Ik had al een goed idee omdat ik snel was begonnen met schetsen. De login animatie was snel klaar en is in een regel gelukt. Het koppelen met de cirkels op de kaart ging wel moeizaam. Ik moest heel veel JavaScript gebruiken om het te laten werken.
 
+Ik roep de functie aan waar de cirkel gemaakt wordt:
+
+```
+var smartLocation1 = L.circle([52.083010, 5.123620], { color: parkeren, fillOpacity: 0.5, radius: 10 }).addTo(map).on('click', function() {
+  loadInfoTab(1)
+});
+```
+
 Ik heb een functie aan mijn marker toegevoegd die linkt naar de functie die de informatie tab inlaad.
 
 ```
