@@ -24,64 +24,56 @@ Het bouwen ging in het begin heel snel. Ik had al een goed idee omdat ik snel wa
 
 Ik heb een functie aan mijn marker toegevoegd die linkt naar de functie die de informatie tab inlaad.
 
-`var smartLocation1 = L.circle([52.083010, 5.123620], { color: parkeren, fillOpacity: 0.5, radius: 10 }).addTo(map).on('click', function() {`
-  `loadInfoTab(1)`
-`});`
-
-Met de parameter die je mee geeft zeg je welke info tab je moet inladen. Dit kan je koppelen een de marker. 
-
-Zo ziet de loadInfoTab() functie er uit:
-
-`function loadInfoTab(Id) {`
-  `var insertedContent = document.querySelector(".insertedContent");`
-  `if(insertedContent) {`
-    `insertedContent.parentNode.removeChild(insertedContent);`
-  `}`
+```function loadInfoTab(Id) {
+  var insertedContent = document.querySelector(".insertedContent");
+  if(insertedContent) {
+    insertedContent.parentNode.removeChild(insertedContent);
+  }
   
-  `fetch("https://knetters.github.io/coding-the-curbs/scripts/smartzones.json")`
-  `.then(res => res.json())`
-    `.then(data => {`
-      `data.forEach(smartzone => {`
-        `console.log(smartzone);`
-        `if (smartzone.smartzoneId == Id) {`
+  fetch("https://knetters.github.io/coding-the-curbs/scripts/smartzones.json")
+  .then(res => res.json())
+    .then(data => {
+      data.forEach(smartzone => {
+        console.log(smartzone);
+        if (smartzone.smartzoneId == Id) {
           
-          `desktop_tabEl.insertAdjacentHTML("afterend", ``
-          `<div class="desktop-info-box insertedContent">`
-            `<h2>${smartzone.name} <span class="status-marker ${smartzone.status}"><i class="fa fa-circle"></i></span></h2>`
-            `<p class="description">${smartzone.description}</p>`
-          `<div class="button-row">`
-            `<a id="selectItem" class="route-link" href="https://www.google.com/maps/dir//${smartzone.location}" target="_blank"><button class="route-btn">Route</button></a>`
-          `</div>`
-            `<div class="content-row">`
-              `<div class="info-item item1">`
-                `<p class="info-icon"><img class="icon-sizing" src="./assets/iconeninfo-02.png" alt="Groote van de plek"></p>`
-                `<p class="info-content">${smartzone.size}</p>`
-              `</div>`
-            `<div class="info-item item2">`
-              `<p class="info-icon"><img class="icon-sizing" src="./assets/iconeninfo-01.png" alt="Percentage gebruikt"></p>`
-              `<p class="info-content">${smartzone.utilization}</p>`
-            `</div>`
-            `<div class="info-item item3">`
-              `<p class="info-icon"><img class="icon-sizing" src="./assets/iconeninfo-03.png" alt="Tijden actief"></p>`
-              `<p class="info-content">${smartzone.time}</p>`
-            `</div>`
-          `</div>`
-            `<p class="info-title-top better-margin">Locatie</p>`
-            `<p class="desk-box">${smartzone.location}<br>${smartzone.town}. Nederland</p>`
-            `<p class="info-title-top">Functie</p>`
-            `<p class="desk-box">${smartzone.function}</p>`
-            `<div class="button-cointainer-height">`
-              `<div class="bottom-button-row">`
-                `<button name="Terug knop" class="back-btn" onClick="goBack()">Terug</button>`
-                `<button name="Reserveren" class="reserve-button" onClick="toggleReserveMenu()">Reserveren</button>`
-              `</div>`
-            `</div>`
-          `</div>`
-        ``);`
-      `};`
-    `});`
-  `});`
-`}`
+          desktop_tabEl.insertAdjacentHTML("afterend", `
+          <div class="desktop-info-box insertedContent">
+            <h2>${smartzone.name} <span class="status-marker ${smartzone.status}"><i class="fa fa-circle"></i></span></h2>
+            <p class="description">${smartzone.description}</p>
+          <div class="button-row">
+            <a id="selectItem" class="route-link" href="https://www.google.com/maps/dir//${smartzone.location}" target="_blank"><button class="route-btn">Route</button></a>
+          </div>
+            <div class="content-row">
+              <div class="info-item item1">
+                <p class="info-icon"><img class="icon-sizing" src="./assets/iconeninfo-02.png" alt="Groote van de plek"></p>
+                <p class="info-content">${smartzone.size}</p>
+              </div>
+            <div class="info-item item2">
+              <p class="info-icon"><img class="icon-sizing" src="./assets/iconeninfo-01.png" alt="Percentage gebruikt"></p>
+              <p class="info-content">${smartzone.utilization}</p>
+            </div>
+            <div class="info-item item3">
+              <p class="info-icon"><img class="icon-sizing" src="./assets/iconeninfo-03.png" alt="Tijden actief"></p>
+              <p class="info-content">${smartzone.time}</p>
+            </div>
+          </div>
+            <p class="info-title-top better-margin">Locatie</p>
+            <p class="desk-box">${smartzone.location}<br>${smartzone.town}. Nederland</p>
+            <p class="info-title-top">Functie</p>
+            <p class="desk-box">${smartzone.function}</p>
+            <div class="button-cointainer-height">
+              <div class="bottom-button-row">
+                <button name="Terug knop" class="back-btn" onClick="goBack()">Terug</button>
+                <button name="Reserveren" class="reserve-button" onClick="toggleReserveMenu()">Reserveren</button>
+              </div>
+            </div>
+          </div>
+        `);
+      };
+    });
+  });
+}```
 
 
 ## 📯 Testen
