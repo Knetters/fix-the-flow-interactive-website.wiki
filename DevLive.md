@@ -11,11 +11,9 @@ Het was de bedoeling dat je een animatie aan je project toevoegt. Ik wilde graag
 ## 📯 Ontwerpen
 Het login scherm was al ontworpen en ik wilde dat het omhoog schoof wanneer je op de submit knop drukt. Dit ga ik doen door middel van een `translateY(-100vh);` Wanneer een gebruiker op een gemarkeerde cirkel op de kaart klikt wordt er het bijbehorende informatie vakje getoond met een animatie in het scherm (de animatie bestaat al).
 
-![IMG_5836](https://user-images.githubusercontent.com/60781257/213994500-11f5cb72-facb-46f2-aefe-86fba76660b6.jpeg)
-
 De cirkel die hier staat moest linken naar dit element.
 
-<img width="312" alt="Screenshot 2023-01-23 at 09 34 15" src="https://user-images.githubusercontent.com/60781257/213996211-e329fa8f-9abb-41b1-a6b7-2a003d9e09e5.png">
+<img width="807" alt="Screenshot 2023-01-23 at 10 23 42" src="https://user-images.githubusercontent.com/60781257/214005000-0005411a-8dd8-4f0a-b51b-6415268499f5.png">
 
 Dit ga ik doen met JavaScript.
 
