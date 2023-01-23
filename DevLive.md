@@ -24,7 +24,8 @@ Het bouwen ging in het begin heel snel. Ik had al een goed idee omdat ik snel wa
 
 Ik heb een functie aan mijn marker toegevoegd die linkt naar de functie die de informatie tab inlaad.
 
-```function loadInfoTab(Id) {
+```
+function loadInfoTab(Id) {
   var insertedContent = document.querySelector(".insertedContent");
   if(insertedContent) {
     insertedContent.parentNode.removeChild(insertedContent);
@@ -73,8 +74,8 @@ Ik heb een functie aan mijn marker toegevoegd die linkt naar de functie die de i
       };
     });
   });
-}```
-
+}
+```
 
 ## 📯 Testen
 Tijdens het testen heb ik een schermbreedte van 390 pixels aangehouden omdat dit het meest lijkt op mijn eigen telefoon. Vaak zagen er dingen niet zo uit als ze in het responsive scherm van google chrome waren. Op je eigen telefoon was de positie van een hoop elementen toch een beetje anders. Je kon de website ook alleen maar testen door hem te pushen naar github-pages.
