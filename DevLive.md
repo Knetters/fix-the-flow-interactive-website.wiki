@@ -30,7 +30,7 @@ var smartLocation1 = L.circle([52.083010, 5.123620], { color: parkeren, fillOpac
 });
 ```
 
-Ik heb een functie aan mijn marker toegevoegd die linkt naar de functie die de informatie tab inlaad.
+Zo ziet de loadInfoTab() functie er uit:
 
 ```
 function loadInfoTab(Id) {
